@@ -7,7 +7,7 @@ let last_id = 0;
 const messages = [];
 
 const onMessage = (ws, message) => {
-    messages.push({message: message.toString(), id: ws.id});
+    messages.push({username: message.username.toString(), message: message.value.toString(), id: ws.id});
     console.log(message.toString());
     Wss.clients.forEach((client) => {
         if (client.readyState === Websocket.OPEN) {
